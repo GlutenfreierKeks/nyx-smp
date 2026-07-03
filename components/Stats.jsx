@@ -3,42 +3,39 @@
 import { useEffect, useState } from 'react'
 
 export default function Stats() {
-  const [data, setData] = useState({
-    playersOnline: '...',
-    totalPlayers: '1,200+',
-    uptime: '99.9%',
-    members: '15k+'
-  })
+  const [server, setServer] = useState(null)
 
   useEffect(() => {
     async function fetchServer() {
       try {
         const res = await fetch('/api/server')
-        const server = await res.json()
-
-        if (server.online) {
-          setData(prev => ({
-            ...prev,
-            playersOnline: server.players.online,
-          }))
-        } else {
-          setData(prev => ({ ...prev, playersOnline: 'Offline' }))
-        }
-      } catch {
-        setData(prev => ({ ...prev, playersOnline: '?' }))
-      }
+        const data = await res.json()
+        setServer(data)
+      } catch {}
     }
 
     fetchServer()
-    const interval = setInterval(fetchServer, 30000)
+    const interval = setInterval(fetchServer, 15000)
     return () => clearInterval(interval)
   }, [])
 
   const stats = [
-    [data.playersOnline, 'Online Now'],
-    [data.totalPlayers, 'Total Players'],
-    [data.members, 'Discord Members'],
-    ['1.20+', 'Versions']
+    [
+      server?.online ? server.players?.online ?? 0 : 'Offline',
+      'Online Now'
+    ],
+    [
+      server?.uptime || '0d 0h 0m',
+      'Uptime'
+    ],
+    [
+      server?.tps ?? 20,
+      'TPS'
+    ],
+    [
+      server?.version || '1.20+',
+      'Version'
+    ]
   ]
 
   return (
