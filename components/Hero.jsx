@@ -1,8 +1,25 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 export default function Hero() {
+  const [server, setServer] = useState(null)
+
+  useEffect(() => {
+    async function fetchServer() {
+      try {
+        const res = await fetch('/api/server')
+        const data = await res.json()
+        setServer(data)
+      } catch {}
+    }
+
+    fetchServer()
+    const interval = setInterval(fetchServer, 15000)
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <section
       id="home"
@@ -25,13 +42,35 @@ export default function Hero() {
           events, progression, economy, and competitive gameplay.
         </p>
 
-        <div className="glass rounded-2xl p-5 inline-flex items-center gap-4 glow mb-10">
+        <div className="glass rounded-2xl p-5 inline-flex items-center gap-4 glow mb-6">
           <span className="font-mono text-lg">
             play.nyxevents.xyz
           </span>
-          <button className="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-xl transition">
+          <button
+            onClick={() => navigator.clipboard.writeText('play.nyxevents.xyz')}
+            className="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-xl transition"
+          >
             Copy IP
           </button>
+        </div>
+
+        <div className="mb-10">
+          {server ? (
+            <div className="inline-flex items-center gap-3 glass rounded-full px-5 py-2">
+              <div className={`w-2.5 h-2.5 rounded-full ${server.online ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
+              <span className="text-sm">
+                {server.online
+                  ? `${server.players?.online ?? 0} / ${server.players?.max ?? '?'} players online`
+                  : 'Server offline'
+                }
+              </span>
+            </div>
+          ) : (
+            <div className="inline-flex items-center gap-3 glass rounded-full px-5 py-2">
+              <div className="w-2.5 h-2.5 rounded-full bg-gray-500" />
+              <span className="text-sm text-gray-400">Connecting...</span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap justify-center gap-4">
