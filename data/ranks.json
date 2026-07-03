@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Supporter",
+    "price": "3.99",
+    "color": "emerald",
+    "perks": [
+      "Supporter Chat Color",
+      "Exclusive /hat Command",
+      "2x Home Slots",
+      "Supporter Tab Prefix",
+      "Monthly Cosmetics"
+    ]
+  },
+  {
+    "name": "Elite",
+    "price": "7.99",
+    "color": "purple",
+    "perks": [
+      "Everything in Supporter",
+      "4x Home Slots",
+      "/fly in Hub",
+      "Exclusive Particles",
+      "VIP Tab Prefix",
+      "Priority Queue"
+    ]
+  },
+  {
+    "name": "Legend",
+    "price": "14.99",
+    "color": "amber",
+    "perks": [
+      "Everything in Elite",
+      "Unlimited Homes",
+      "/hat + /helmet",
+      "Exclusive Title & Nametag",
+      "Legend Tab Prefix",
+      "Cosmetics Shop Access",
+      "Custom Join/Leave Message"
+    ]
+  }
+]
